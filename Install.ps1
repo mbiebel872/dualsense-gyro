@@ -30,7 +30,9 @@ function Get-VJoyLayout {
     if ($LASTEXITCODE -ne 0) {
         throw 'Could not read the vJoy driver. If you just installed it, restart Windows and run setup again.'
     }
-    $json | ConvertFrom-Json
+    # Windows PowerShell 5.1 can emit a decoded JSON array as one pipeline item.
+    $devices = ConvertFrom-Json -InputObject ($json -join "`n")
+    foreach ($device in $devices) { $device }
 }
 
 function Get-SetupFile {
