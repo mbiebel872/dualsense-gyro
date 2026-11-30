@@ -7,7 +7,8 @@ D-pad, buttons, triggers, and three gyro axes are available together.
 
 1. Extract the ZIP into a folder and open **Install.cmd**.
 2. Follow the signed vJoy setup prompts if vJoy is missing.
-3. Plug the DualSense in over USB and launch **DualSense Gyro** from Start.
+3. Plug the DualSense in over USB, open **DualSense Gyro** from the Start menu,
+   and click **Start**.
 
 Setup downloads the official embeddable x64 Python runtime into
 `%LOCALAPPDATA%\DualSenseGyro` and checks its SHA-256 against Python.org.
@@ -16,6 +17,10 @@ An existing compatible vJoy device is reused. On a fresh driver installation
 setup configures the default device. On an existing installation it can create
 a profile in a free slot. Device configuration may prompt for administrator
 permission.
+
+The app window displays calibration prompts, gyro angles, raw sensor counts,
+and the eight vJoy axis values. Click **Stop** to center and release the virtual
+controller. Setup saves the vJoy device choice for the app.
 
 If Windows marks the extracted setup script as downloaded, review the script
 and use **Properties → Unblock** on `Install.ps1` before running the launcher.
@@ -33,8 +38,8 @@ and use **Properties → Unblock** on `Install.ps1` before running the launcher.
 | Face buttons, shoulders, and stick clicks | vJoy buttons |
 
 Press mic mute to turn gyro on or off. Hold the controller still during each
-calibration. The script centers the gyro at the current pose. Press Ctrl+C
-in its console to exit.
+calibration. The script centers the gyro at the current pose. When running the
+script directly, press Ctrl+C in the console to exit.
 
 Run `joy.cpl` and open **vJoy Device → Properties** to check the output.
 With Python and vJoy already installed, the utility also runs directly.
